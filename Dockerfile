@@ -11,7 +11,13 @@ RUN cd /javavulny \
 && cd / \
 && rm -Rf /javavulny /root/.gradle/
 
+# Create non-root user
+RUN groupadd --system appgroup && useradd --system --gid appgroup --uid 1001 appuser \
+    && chown -R appuser:appgroup /app
+
 WORKDIR /app
 
 ENV PWD=/app
+
+USER appuser
 CMD ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/java-spring-vuly-0.1.0.jar"]
