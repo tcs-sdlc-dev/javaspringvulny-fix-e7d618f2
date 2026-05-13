@@ -54,7 +54,12 @@ public class LoginController {
         String sessId = req.getSession().getId();
         String cookieCode = UUID.randomUUID().toString();
         loginCodes.put("cookie-" + sessId, cookieCode);
-        resp.addCookie(new Cookie("XLOGINID", cookieCode));
+        Cookie xLoginCookie = new Cookie("XLOGINID", cookieCode);
+        xLoginCookie.setHttpOnly(true);
+        xLoginCookie.setSecure(true);
+        xLoginCookie.setPath("/");
+        xLoginCookie.setMaxAge(-1);
+        resp.addCookie(xLoginCookie);
         return "redirect:/login-form-multi";
     }
 

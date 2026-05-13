@@ -8,6 +8,14 @@ services:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
       - POSTGRES_PASSWORD=postgresql
+    read_only: true
+    tmpfs:
+      - /var/run/postgresql:mode=770,uid=999,gid=999
+      - /tmp
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
 
   javavulny:
     build: .
@@ -21,3 +29,13 @@ services:
       - db
     depends_on:
       - db
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+
+volumes:
+  pgdata:
