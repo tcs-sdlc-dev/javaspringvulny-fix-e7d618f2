@@ -1,13 +1,21 @@
 version: "3.2"
 services:
   db:
-    image: postgres
+    image: postgres:16-alpine
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
-      - POSTGRES_PASSWORD=postgresql
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
   javavulny:
     build: .
@@ -17,7 +25,13 @@ services:
       SPRING_PROFILES_ACTIVE: postgresql
     ports:
       - "9000:9000"
-    links:
-      - db
     depends_on:
       - db
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  pgdata:
