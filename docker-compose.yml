@@ -1,13 +1,21 @@
 version: "3.2"
 services:
   db:
-    image: postgres
+    image: postgres:16-alpine
     ports:
       - "5432:5432"
     environment:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
       - POSTGRES_PASSWORD=postgresql
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    security_opt:
+      - no-new-privileges:true
 
   javavulny:
     build: .
@@ -21,3 +29,11 @@ services:
       - db
     depends_on:
       - db
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:
