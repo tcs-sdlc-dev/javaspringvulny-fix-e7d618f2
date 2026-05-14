@@ -1,13 +1,21 @@
 version: "3.2"
 services:
   db:
-    image: postgres
-    ports:
-      - "5432:5432"
+    image: postgres:15.6
+    expose:
+      - "5432"
     environment:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
-      - POSTGRES_PASSWORD=postgresql
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
 
   javavulny:
     build: .
@@ -21,3 +29,13 @@ services:
       - db
     depends_on:
       - db
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+
+volumes:
+  pgdata:

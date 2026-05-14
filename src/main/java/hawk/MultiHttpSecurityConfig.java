@@ -22,6 +22,11 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.access.ExceptionTranslationFilter;
 import org.springframework.security.web.authentication.Http403ForbiddenEntryPoint;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @EnableWebSecurity
 public class MultiHttpSecurityConfig {
@@ -105,11 +110,26 @@ public class MultiHttpSecurityConfig {
     @Configuration
     @Order(3)
     public static class BasicAuthWebSecurityConfigurerAdapter extends WebSecurityConfigurerAdapter {
+
+        @Bean
+        public CorsConfigurationSource corsConfigurationSource() {
+            CorsConfiguration config = new CorsConfiguration();
+            config.setAllowedOrigins(List.of("https://your-trusted-origin.com"));
+            config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE"));
+            config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+            UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+            source.registerCorsConfiguration("/api/basic/**", config);
+            return source;
+        }
+
         @Override
         protected void configure(HttpSecurity http) throws Exception {
+            // CSRF is not explicitly disabled; relying on strict CORS policy to restrict
+            // cross-origin requests for this stateless HTTP Basic auth API.
             http
                     .antMatcher("/api/basic/**")
-                    .csrf().disable()
+                    .cors()
+                .and()
                     .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                     .authorizeRequests().anyRequest().authenticated()
