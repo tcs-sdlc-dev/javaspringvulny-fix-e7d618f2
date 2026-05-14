@@ -11,7 +11,14 @@ RUN cd /javavulny \
 && cd / \
 && rm -Rf /javavulny /root/.gradle/
 
+RUN groupadd --system --gid 1001 appgroup && \
+    useradd --system --uid 1001 --gid appgroup --no-create-home appuser && \
+    chown -R appuser:appgroup /app
+
 WORKDIR /app
 
 ENV PWD=/app
+
+USER appuser
 CMD ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/java-spring-vuly-0.1.0.jar"]
+
