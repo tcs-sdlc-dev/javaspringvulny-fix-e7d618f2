@@ -1,9 +1,17 @@
 version: "3.2"
 services:
   db:
-    image: postgres
+    image: postgres:16-alpine
     ports:
       - "5432:5432"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     environment:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
@@ -13,11 +21,22 @@ services:
     build: .
     image: stackhawk/javavulny:latest
     container_name: javavulny
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:mode=1777
     environment:
       SPRING_PROFILES_ACTIVE: postgresql
+      JAVA_OPTS: "-Djava.io.tmpdir=/tmp"
     ports:
       - "9000:9000"
     links:
       - db
     depends_on:
       - db
+
+volumes:
+  pgdata:
