@@ -1,15 +1,19 @@
-FROM eclipse-temurin:17-jdk-jammy
+FROM eclipse-temurin:17-jdk-jammy AS builder
 
 RUN mkdir /javavulny /app
 COPY . /javavulny/
 RUN sed -i 's/localhost\:5432/db\:5432/' /javavulny/src/main/resources/application-postgresql.properties
 
 RUN cd /javavulny \
-&& ./gradlew --no-daemon build \
-&& cp build/libs/java-spring-vuly-0.1.0.jar /app/ \
-&& rm -Rf build/ \
-&& cd / \
-&& rm -Rf /javavulny /root/.gradle/
+ && ./gradlew --no-daemon build \
+ && cp build/libs/java-spring-vuly-0.1.0.jar /app/ \
+ && rm -Rf build/ \
+ && cd / \
+ && rm -Rf /javavulny /root/.gradle/
+
+FROM eclipse-temurin:17-jre-jammy
+RUN mkdir /app
+COPY --from=builder /app/java-spring-vuly-0.1.0.jar /app/
 
 WORKDIR /app
 
