@@ -2,17 +2,28 @@ version: "3.2"
 services:
   db:
     image: postgres
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    volumes:
+      - pgdata:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     environment:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
       - POSTGRES_PASSWORD=postgresql
+    security_opt:
+      - no-new-privileges:true
 
   javavulny:
     build: .
     image: stackhawk/javavulny:latest
     container_name: javavulny
+    read_only: true
+    tmpfs:
+      - /tmp
     environment:
       SPRING_PROFILES_ACTIVE: postgresql
     ports:
@@ -21,3 +32,7 @@ services:
       - db
     depends_on:
       - db
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  pgdata:
