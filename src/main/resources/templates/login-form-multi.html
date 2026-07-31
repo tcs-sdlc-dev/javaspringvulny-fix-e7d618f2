@@ -29,6 +29,7 @@
                     <label for="remember">Remember Me</label>
                     <input type="checkbox" class="form-control" id="remember" name="remember" placeholder="Remember Me">
                 </div>
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
                 <button type="submit" class="btn btn-primary">Submit</button>
             </form>
 

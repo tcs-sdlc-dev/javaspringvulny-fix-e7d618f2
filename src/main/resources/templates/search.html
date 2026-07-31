@@ -16,6 +16,7 @@
                     <label for="search">Find Items</label>
                     <input th:field="*{searchText}" type="text" class="form-control" id="search" name="search">
                 </div>
+                <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
                 <button type="submit" class="btn btn-primary">Search</button>
             </form>
         </div>

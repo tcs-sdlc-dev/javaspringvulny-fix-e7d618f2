@@ -14,4 +14,6 @@ RUN cd /javavulny \
 WORKDIR /app
 
 ENV PWD=/app
+RUN useradd -m appuser && chown -R appuser:appuser /app
+USER appuser
 CMD ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app/java-spring-vuly-0.1.0.jar"]

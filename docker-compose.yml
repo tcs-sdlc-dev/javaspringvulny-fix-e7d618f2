@@ -8,7 +8,9 @@ services:
       - POSTGRES_DB=postgresql
       - POSTGRES_USER=postgresql
       - POSTGRES_PASSWORD=postgresql
-
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
   javavulny:
     build: .
     image: stackhawk/javavulny:latest
@@ -17,6 +19,9 @@ services:
       SPRING_PROFILES_ACTIVE: postgresql
     ports:
       - "9000:9000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
     links:
       - db
     depends_on:
