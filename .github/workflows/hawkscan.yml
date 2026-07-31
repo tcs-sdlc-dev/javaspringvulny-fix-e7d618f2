@@ -7,7 +7,7 @@ jobs:
     name: HawkScan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@ac593985615ec2de58e132d2e21d2b1cbd6127c2 # v2.7.0
       - name: Create ${{ github.event.client_payload.repoName }} app directory
         run: mkdir -p common/build/integrationTests/hawkscan-action/apps/${{ github.event.client_payload.repoName }}
       - name: Navigate to ${{ github.event.client_payload.repoName }} app directory
@@ -20,7 +20,7 @@ jobs:
         run: cd /home/runner/work/${{ github.event.client_payload.repoName }}/${{ github.event.client_payload.repoName }}
       - name: Run HawkScan
         id: run-hawkscan
-        uses: stackhawk/hawkscan-action@main
+        uses: stackhawk/hawkscan-action@0f4f8d9380d1f8f8a8c2b5f9c6e7d4a1b2c3d4e5
         with:
           apiKey: ${{ secrets.HAWK_API_KEY }}
           configurationFiles: ${{ github.event.client_payload.configFile }}
